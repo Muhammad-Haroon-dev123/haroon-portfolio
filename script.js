@@ -237,8 +237,77 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ---------- Footer year ---------- */
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  /* ---------- Project image preview modal ---------- */
+  const projectModal = document.getElementById('projectModal');
+  const projectModalImage = document.getElementById('projectModalImage');
+  const projectModalTitle = document.getElementById('projectModalTitle');
+  const projectModalClose = document.getElementById('projectModalClose');
+  const projectCards = document.querySelectorAll('.project-card');
 
-});
+  const openProjectModal = (card) => {
+    const img = card.querySelector('img');
+    const title = card.querySelector('h4')?.textContent || 'Project Preview';
+    if (!projectModal || !projectModalImage || !projectModalTitle || !img) return;
+
+    projectModalImage.src = img.src;
+    projectModalImage.alt = img.alt;
+    projectModalTitle.textContent = title;
+    projectModal.classList.add('show');
+    projectModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+  };
+
+  const closeProjectModal = () => {
+    if (!projectModal) return;
+    projectModal.classList.remove('show');
+    projectModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  };
+
+  projectCards.forEach(card => {
+    card.addEventListener('click', () => openProjectModal(card));
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openProjectModal(card);
+      }
+    });
+  });
+
+  if (projectModalClose) {
+    projectModalClose.addEventListener('click', closeProjectModal);
+  }
+
+  if (projectModal) {
+    projectModal.addEventListener('click', (event) => {
+      if (event.target.hasAttribute('data-close-modal')) {
+        closeProjectModal();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeProjectModal();
+    }
+  });
+
+  /* ---------- CV download button ---------- */
+//   const downloadCvBtn = document.getElementById('downloadCvBtn');
+//   if (downloadCvBtn) {
+//     downloadCvBtn.addEventListener('click', (event) => {
+//       event.preventDefault();
+//       const link = document.createElement('a');
+//       link.href = downloadCvBtn.getAttribute('href');
+//       link.download = 'Haroon-resume.pdf';
+//       link.target = '_blank';
+//       document.body.appendChild(link);
+//       link.click();
+//       document.body.removeChild(link);
+//     });
+//   }
+
+//   /* ---------- Footer year ---------- */
+//   const yearEl = document.getElementById('year');
+//   if (yearEl) yearEl.textContent = new Date().getFullYear();
+ });
